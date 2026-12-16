@@ -157,7 +157,7 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function hud(t,dt){const on=danger>0&&!over,f=Math.min(danger/5000,1);if(on)ph+=dt*(.006+f*.014);$('vg').style.opacity=on?(.3+.7*f)*(RM?1:.55+.45*Math.sin(ph)):0;$('cd').hidden=!on;if(on)$('cd').textContent=Math.max(0,5-danger/1000).toFixed(1)}
 function frame(t){requestAnimationFrame(frame);const dt=Math.min(t-last,50);last=t;
  if(!over&&$('ov').hidden&&$('sw').hidden){acc+=dt;while(acc>=1000/60){Engine.update(eng,1000/60);acc-=1000/60;near();merges()}
-  const now=performance.now();danger=balls.some(b=>now-b.born>1500&&b.position.y-b.r<LINE&&b.speed<.6)?danger+dt:0;if(danger>0&&!BW.classList.contains('warn')&&navigator.vibrate)navigator.vibrate(80);BW.classList.toggle('warn',danger>0);if(danger>5000)end()}
+  const now=performance.now();const hi=balls.some(b=>now-b.born>1500&&b.position.y-b.r<LINE),calm=!balls.some(b=>b.speed>1||b.angularSpeed>.05);danger=hi?danger+dt*(calm?1:.25):0;if(danger>0&&!BW.classList.contains('warn')&&navigator.vibrate)navigator.vibrate(80);BW.classList.toggle('warn',danger>0);if(danger>5000)end()}
  hud(t,dt);draw(t,dt)}
 const pos=e=>{const r=cv.getBoundingClientRect();let x=(e.clientX-r.left)/r.width*W;if(e.currentTarget&&e.currentTarget.id==='pad')x=W/2+(x-W/2)*1.15;aimX=x};
 [cv,$('pad')].forEach(el=>{el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);pos(e)});el.addEventListener('pointermove',pos);el.addEventListener('pointerup',e=>{pos(e);drop()})});
